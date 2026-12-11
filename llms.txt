@@ -1,0 +1,21 @@
+# Speedtest Report Dashboard
+
+> Generate a self-contained static HTML dashboard from normalized speed-test measurements with download, upload, latency and loss summaries.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: JSON object containing chronological normalized sample rows with UTC epoch seconds, download/upload bits per second and optional latency/loss values.
+- Output: A standalone HTML report written to standard output, with median summaries, a table and per-sample scaled throughput bars.
+- Example: python tool.py input.json > report.html
+- Test: python -m unittest -v
+- Limits: Offline static report, not a live monitor or speed-test engine. Does not import provider-specific reports, expose a service, load remote resources or guarantee a benchmark's accuracy. Input measurements may be sensitive; do not publish real reports without review.
